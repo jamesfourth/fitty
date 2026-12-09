@@ -1,7 +1,7 @@
 {
   "name": "fit-file-editor",
   "version": "1.0.0",
-  "private": true,
+  "private": false,
   "description": "Browser-based viewer and editor for Garmin FIT activity files. Zero-dependency ES-module app; dev-only tooling (Playwright) for headless-browser testing.",
   "type": "module",
   "scripts": {
