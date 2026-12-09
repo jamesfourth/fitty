@@ -1,0 +1,20 @@
+{
+  "name": "fit-file-editor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser-based viewer and editor for Garmin FIT activity files. Zero-dependency ES-module app; dev-only tooling (Playwright) for headless-browser testing.",
+  "type": "module",
+  "main": "serve.js",
+  "scripts": {
+    "serve": "node serve.js",
+    "test": "node test/run-all.js",
+    "test:e2e": "node test/e2e/run-all-e2e.js"
+  },
+  "engines": {
+    "node": ">=14"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "playwright": "^1.57.0"
+  }
+}

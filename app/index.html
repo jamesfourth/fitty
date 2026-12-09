@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FIT File Editor</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-bar">
+    <h1>FIT File Editor</h1>
+    <div class="file-pick">
+      <button id="file-pick-btn" type="button">Open .fit file</button>
+      <input type="file" id="file-picker" accept=".fit" class="sr-only"
+        tabindex="-1" aria-hidden="true">
+      <span id="file-pick-name" class="file-pick-name">No file chosen</span>
+    </div>
+    <button id="save-btn" type="button" disabled>Save…</button>
+  </header>
+
+  <main class="app-main">
+    <section id="message-table-container" aria-label="Message table">
+      <p id="file-info" class="file-info" hidden></p>
+      <p id="load-error" class="load-error" role="alert" hidden></p>
+      <p id="save-error" class="load-error" role="alert" hidden></p>
+      <label class="type-toggle">
+        <input type="checkbox" id="show-types-toggle">
+        <span>Show type IDs</span>
+      </label>
+      <table id="message-table" class="type-hidden">
+        <thead>
+          <tr>
+            <th>Message</th>
+            <th>Type</th>
+            <th>Count</th>
+            <th>First</th>
+            <th>Last</th>
+          </tr>
+        </thead>
+        <tbody id="message-table-body"></tbody>
+      </table>
+      <p id="table-empty" class="muted">Open a .fit file to see its messages.</p>
+    </section>
+
+    <section id="data-profile" aria-label="Data profile">
+      <h2>Data profile</h2>
+      <div class="dp-toolbar">
+        <button id="merge-laps-btn" type="button" aria-pressed="false" disabled
+          title="Merge consecutive same-sport laps into one continuous view">Merge laps</button>
+        <button id="save-merge-btn" type="button" disabled
+          title="Turn on &quot;Merge laps&quot; and select a run to merge">Save merge</button>
+        <button id="undo-merge-btn" type="button" hidden
+          title="Restore the state before the last merge (edits made after it are discarded)">Undo merge</button>
+      </div>
+      <p id="save-merge-error" class="load-error" role="alert" hidden></p>
+      <p id="merge-caveat" class="merge-caveat" hidden></p>
+      <div id="lap-chips-slot" class="dp-chips-slot" hidden>
+        <div id="lap-chips" class="dp-chips" hidden></div>
+      </div>
+      <p id="data-profile-info" class="file-info" hidden></p>
+      <div id="data-profile-svg"></div>
+      <div id="profile-stats" hidden></div>
+      <p id="data-profile-empty" class="muted">Open a .fit file to see its data profile.</p>
+    </section>
+
+    <section id="field-inspector" aria-label="Field inspector">
+      <h2>Fields</h2>
+      <p id="inspector-info" class="file-info" hidden></p>
+      <p id="inspector-error" class="load-error" role="alert" hidden></p>
+      <div id="inspector-nav" hidden>
+        <button id="inspector-prev" type="button" aria-label="Previous message">◀</button>
+        <span id="inspector-count" class="nav-count"></span>
+        <button id="inspector-next" type="button" aria-label="Next message">▶</button>
+        <button id="inspector-recalc" type="button" hidden>Recalculate from records</button>
+      </div>
+      <label class="type-toggle">
+        <input type="checkbox" id="show-raw-toggle">
+        <span>Show raw values</span>
+      </label>
+      <p id="inspector-empty" class="muted">Select a message row to inspect its fields.</p>
+      <table id="inspector-table" class="raw-hidden" hidden>
+        <thead>
+          <tr>
+            <th>Field</th>
+            <th>Raw</th>
+            <th>Value</th>
+            <th>Unit</th>
+          </tr>
+        </thead>
+        <tbody id="inspector-table-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script type="module">
+    import { init } from './js/ui.js';
+    init();
+  </script>
+</body>
+</html>

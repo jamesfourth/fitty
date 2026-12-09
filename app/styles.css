@@ -1,0 +1,418 @@
+/* FIT File Editor — styling only (T01 scaffold). No layout logic. */
+
+:root {
+  --bg: #f5f6f8;
+  --panel: #ffffff;
+  --border: #d8dbe0;
+  --text: #1c1e21;
+  --muted: #6b7076;
+  --accent: #2f6fb3;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.app-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+.app-bar h1 {
+  font-size: 1.05rem;
+  margin: 0 1.5rem 0 0;
+}
+
+#save-btn { margin-left: auto; }
+
+/* T28 — file picker: ONE visible click target (the button). The native input
+   is visually hidden with the clip pattern (NOT display:none / hidden attr —
+   programmatic picker.click() must still open the OS file dialog). The app
+   renders the chosen filename itself, next to the button. */
+.file-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.file-pick-name {
+  color: var(--muted);
+  font-size: 0.9rem;
+  max-width: 16rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+button {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 0.35rem 0.9rem;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.app-main {
+  display: grid;
+  grid-template-columns: minmax(320px, 3fr) minmax(320px, 2fr);
+  gap: 1rem;
+  padding: 1rem;
+}
+
+#message-table-container,
+#field-inspector {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.3rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* T11 — message table rows: clickable, hover + selected highlight. */
+#message-table-body tr {
+  cursor: pointer;
+}
+
+/* Hide the Type-ID column (header + cell) unless the "Show type IDs"
+   toggle is checked. The cells stay in the DOM — only visibility
+   changes, so nothing else (row building, selection) is affected. */
+#message-table.type-hidden th:nth-child(2),
+#message-table.type-hidden td:nth-child(2) {
+  display: none;
+}
+
+.type-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0 0 0.5rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+#message-table-body tr:hover {
+  background: #eef3f8;
+}
+
+#message-table-body tr.selected {
+  background: #dbe9f7;
+  outline: 1px solid var(--accent);
+}
+
+.file-info {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0 0 0.5rem;
+}
+
+.load-error {
+  color: #b3261e;
+  font-size: 0.9rem;
+  margin: 0 0 0.5rem;
+}
+
+/* T31 — factual kept-fields caveat after a save-merge (warning tone, wraps). */
+.merge-caveat {
+  color: #8a6d00;
+  font-size: 0.85rem;
+  margin: 0 0 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+/* T12 — field inspector: monospace raw-hex + value columns. */
+#inspector-table td:nth-child(2),
+#inspector-table td:nth-child(3) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+}
+
+/* T27 — hide the Raw column (header + cell) unless the "Show raw values"
+   toggle is checked. The cells stay in the DOM — only visibility changes
+   (display:none does not renumber nth-child, so the T12 monospace styling
+   on columns 2/3 above is untouched and harmless), and nothing else
+   (row building, selection, T19 edit inputs) is affected. */
+#inspector-table.raw-hidden th:nth-child(2),
+#inspector-table.raw-hidden td:nth-child(2) {
+  display: none;
+}
+
+/* T19 — field editing: inspector nav bar, edit inputs, clear buttons,
+   muted not-editable reasons, and the message table's "edited" dot. */
+#inspector-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.5rem;
+}
+
+.nav-count {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+#inspector-prev,
+#inspector-next,
+#inspector-recalc,
+.field-clear {
+  font-size: 0.8rem;
+  padding: 0.2rem 0.55rem;
+}
+
+#inspector-recalc { margin-left: auto; }
+
+/* T25 — margin-right guarantees the focus ring's right side (1px offset +
+   2px outline) never abuts the clear button, at any input width. */
+.field-input {
+  width: 11rem;
+  max-width: 100%;
+  margin-right: 0.4rem;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+}
+
+/* T25 — explicit focus ring: replaces the UA default (drawn flush against
+   the border box) so the highlight is deliberate and identical everywhere. */
+.field-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.field-clear { vertical-align: middle; }
+
+.edit-reason {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/* T20 — data profile panel: full-width section below the message table, with
+   the inline-SVG chart (altitude polyline, lap divider lines, axis ticks). */
+#data-profile {
+  grid-column: 1 / -1;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+#data-profile h2 {
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+}
+
+.dp-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.dp-axis {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.dp-tick {
+  fill: var(--muted);
+  font-size: 11px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.dp-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.dp-dot {
+  fill: var(--accent);
+}
+
+/* T24 — the filled silhouette under the profile stroke (the reference dashboard look): a flat mid-gray fill that reads correctly over the
+   #edf1f5/#f6f8fa band tints; no stroke of its own — .dp-line keeps
+   defining the ridge on top. */
+.dp-fill {
+  fill: #9aa0a6;
+  stroke: none;
+}
+
+.dp-lap {
+  stroke: #b3261e;
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
+.dp-lap-label {
+  fill: #b3261e;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* T21 — per-lap region bands in the data profile. The first rule of each
+   pair sets the alternating base fill; the -sel/-dim modifiers come later so
+   they win the cascade when a lap message is selected in the inspector. */
+.dp-band {
+  fill: #edf1f5;
+}
+
+.dp-band-alt {
+  fill: #f6f8fa;
+}
+
+.dp-band-sel {
+  fill: #cfe2ff;
+}
+
+.dp-band-dim {
+  fill: #fafbfc;
+}
+
+/* T22 — merged lap view (opt-in): toolbar toggle, per-run chips, subtle
+   lap-boundary markers, the run-selection wash, and the merged stats table.
+   Normal-mode classes above (.dp-band*, .dp-lap*) are unchanged. */
+.dp-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0.5rem;
+}
+
+#merge-laps-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* T26 — reserved chip slot: #lap-chips keeps its space whenever chips could
+   appear (a mergeable file is loaded), so the Merge-laps toggle changes
+   CONTENT, never layout height — the graph does not jump. min-height is
+   exactly one chip row: 1.25 line-height × 0.8rem font (= 1rem) + 2 ×
+   0.25rem padding + 2 × 1px button border = calc(1.5rem + 2px) = 26px at
+   the 16px root. The chip row's 0.5rem bottom margin lives HERE (not on
+   .dp-chips) so an empty slot and a filled one-row slot contribute the
+   SAME total height. A hidden slot (no file / nothing to merge) collapses
+   to zero — no gap on the empty state. Multi-row wrapping (many runs) may
+   still grow the slot; the zero-shift guarantee is for the one-row case. */
+.dp-chips-slot {
+  min-height: calc(1.5rem + 2px);
+  margin-bottom: 0.5rem;
+}
+
+.dp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  /* T26: margin-bottom moved to .dp-chips-slot (the slot reserves the full
+     row height including the spacing — see above). */
+}
+
+.dp-chip {
+  font-size: 0.8rem;
+  padding: 0.25rem 0.6rem;
+  line-height: 1.25; /* T26: pinned so the reserved slot height is exact */
+}
+
+.dp-chip-sel {
+  background: #dbe9f7;
+  border-color: var(--accent);
+  outline: 1px solid var(--accent);
+}
+
+/* Subtle lap-boundary marker INSIDE a merged run: the T21 divider idea
+   softened — thin, light, dashed, unlabelled. Visible but not blocking. */
+.dp-boundary {
+  stroke: #9aa4af;
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+/* Selected-run wash (chip selection) over the merged plot. */
+.dp-run-sel {
+  fill: rgba(47, 111, 179, 0.12);
+  pointer-events: none;
+}
+
+/* Merged stats table: one merged row per run + the kept per-lap rows. */
+.dp-stats {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+.dp-stats th, .dp-stats td {
+  padding: 0.25rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+
+.dp-stats th:first-child, .dp-stats td:first-child { text-align: left; }
+.dp-stats th:last-child, .dp-stats td:last-child { text-align: right; }
+
+.dp-stats tr.dp-stats-merged td {
+  font-weight: 600;
+  background: #f0f4f8;
+}
+
+.dp-stats tr.dp-stats-lap td:first-child {
+  padding-left: 1.4rem;
+  color: var(--muted);
+}
+
+/* Edited marker: an accent dot in front of the message name. */
+#message-table-body tr.edited td:first-child::before {
+  content: "\25CF";
+  color: var(--accent);
+  font-size: 0.7em;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+}

@@ -1,0 +1,12 @@
+# --- Node / dev tooling ----------------------------------------------------
+# Playwright is a dev-only dependency (headless browser testing); production
+# stays zero-dependency. Never commit node_modules.
+node_modules/
+
+# --- OS / editor noise -----------------------------------------------------
+.DS_Store
+*.swp
+
+# --- Sample data ------------------------------------------------------------
+# Activity-file fixtures stay local (never committed).
+*.fit
