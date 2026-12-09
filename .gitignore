@@ -10,3 +10,6 @@ node_modules/
 # --- Sample data ------------------------------------------------------------
 # Activity-file fixtures stay local (never committed).
 *.fit
+
+# --- Build output ----------------------------------------------------------
+dist/
