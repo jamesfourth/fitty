@@ -8,8 +8,10 @@ types — shows a message table with a per-field inspector, and re-encodes the
 file on save.
 
 The app itself stays dependency-free: plain ES modules
-(`app/js/*.js`) that run in any modern browser and in Node ≥ 14. There is no
-build step for development — for deployment, an optional bundling build
+(`app/js/*.js`) that run in any modern browser. The dev tooling (test suite,
+dev server, build script) targets **Node 22.x** — the version pinned in
+`package.json` `engines` and used by Vercel builds. There is no build step
+for development — for deployment, an optional bundling build
 (esbuild, dev-only) produces a single minified bundle in `dist/`; see
 **Build & deploy** below.
 
