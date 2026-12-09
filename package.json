@@ -11,7 +11,7 @@
     "test:e2e": "node test/e2e/run-all-e2e.js"
   },
   "engines": {
-    "node": ">=14"
+    "node": "22.x"
   },
   "license": "ISC",
   "devDependencies": {
